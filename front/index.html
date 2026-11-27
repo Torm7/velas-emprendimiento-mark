@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Velas Artesanales - Relajación y Decoración</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/style.css">
+  <link rel="icon" href="assets/favicon.png">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <nav class="nav">
+        <div class="logo">
+          <span>🕯️</span> <span>MARCA</span>
+        </div>
+        <ul class="nav-links">
+          <li><a href="#productos">Productos</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div hero-content>
+        <h1 class="hero-title">Ilumina tus momentos</h1>
+        <p class="hero-subtitle">Velas artesanales y aromáticas para crear ambientes de paz y relajación</p>
+        <a href="#productos" class="btn-primary">Ver Colecciones</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Productos Section -->
+  <section class="productos" id="productos">
+    <div class="container">
+      <h2 class="section-title">Nuestras Colecciones</h2>
+      <p class="section-subtitle">Velas artesanales hechas con cera de soja y aceites esenciales puros</p>
+      <div class="productos-grid" id="productos-grid">
+        <!-- Productos se cargarán aquí via JavaScript o serán estáticos -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Nosotros Section -->
+  <section class="nosotros" id="nosotros">
+    <div class="container">
+      <div class="nosotros-content">
+        <div class="nosotros-img">
+          <img src="assets/velas-artesanales.jpg" alt="Proceso de elaboración de velas artesanales" />
+        </div>
+        <div class="nosotros-texto">
+          <h2>Nuestra Historia</h2>
+          <p>
+            Comenzamos este emprendimiento con el deseo de llevar ambientes de paz y tranquilidad a cada hogar. Cada vela es creada artesanalmente con dedicación, utilizando cera de soja 100% natural y aceites esenciales de la más alta calidad. Creemos que los pequeños momentos de fragancia pueden transformar tu día a día.
+          </p>
+          <p>
+            Nuestro compromiso es ofrecerte no solo un producto, sino una experiencia sensorial que favorezca el bienestar y la relajación en tu espacio personal.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Beneficios Section -->
+  <section class="beneficios">
+    <div class="container">
+      <h2 class="section-title">¿Por qué elegir nuestras velas?</h2>
+      <div class="beneficios-grid">
+        <div class-beneficio">
+          <span class="beneficio-icon">🌿</span>
+          <h3>Cera Natural</h3>
+          <p>100% cera de soja, libre de tóxicos y biodegradable.</p>
+        </div>
+        <div class="beneficio">
+          <span class="beneficio-icon">💫</span>
+          <h3>Aromas Puros</h3>
+          <p>Aceites esenciales naturales que no solo huelen bien, sino que acompañan tu estado de ánimo.</p>
+        </div>
+        <div class="beneficio">
+          <span class="beneficio-icon">⏱️</span>
+          <h3>Duración</h3>
+          <p>Nuestras velas tienen una duración prolongada, disfruta de su fragancia por más tiempo.</p>
+        </div>
+        <div class="beneficio">
+          <span class="beneficio-icon">🎁</span>
+          <h3>Regalo Perfecto</h3>
+          <p>Ideales para sorprender en cumpleaños, aniversarios o detalles especiales.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto Section -->
+  <section class="contacto" id="contacto">
+    <div class="container">
+      <div class="contacto-content">
+        <div class="contacto-form">
+          <h2>Contacto</h2>
+          <form id="contactoForm">
+            <div class="form-group">
+              <label for="nombre">Nombre</label>
+              <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre">
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="Tu email">
+            </div>
+            <div class="form-group">
+              <label for="mensaje">Mensaje</label>
+              <textarea id="mensaje" name="mensaje" rows="4" placeholder="Tu mensaje"></textarea>
+            </div>
+            <button type="submit" class="btn-secondary">Enviar Mensaje</button>
+          </form>
+        </div>
+        <div class="contacto-info">
+          <h3>Redes Sociales</h3>
+          <ul class="social-links">
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Pinterest</a></li>
+          </ul>
+          <p class="address">📍 Tu ciudad, País</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2024 Velas Artesanales. Hecho con paz y dedicación.</p>
+      <div class="footer-links">
+        <a href="#">Inicio</a>
+        <a href="#productos">Productos</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Cargar productos dinámicamente desde la API
+    document.addEventListener('DOMContentLoaded', () => {
+      fetch('/api/productos')
+        .then(response => response.json())
+        .then(productos => {
+          const grid = document.getElementById('productos-grid');
+          if (!grid) return;
+          
+          productos.forEach(producto => {
+            const card = document.createElement('div');
+            card.className = 'producto-card';
+            card.innerHTML = `
+              <div class="producto-imagen">
+                <img src="assets/${producto.imagen || 'vela-default.jpg'}" alt="${producto.nombre}">
+              </div>
+              <div class="producto-info">
+                <h3 class="producto-nombre">${producto.nombre}</h3>
+                <p class="producto-descripcion">${producto.descripcion}</p>
+                <p class="producto-precio">$${producto.precio}</p>
+                <a href="#" class="btn-ver-mas">Ver detalles</a>
+              </div>
+            `;
+            grid.appendChild(card);
+          });
+        })
+        .catch(err => console.error('Error cargando productos:', err));
+    });
+
+    // Formulario de contacto
+    document.getElementById('contactoForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const formData = {
+        nombre: document.getElementById('nombre').value,
+        email: document.getElementById('email').value,
+        mensaje: document.getElementById('mensaje').value
+      };
+      
+      try {
+        const response = await fetch('/api/contacto', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(formData)
+        });
+        
+        const result = await response.json();
+        if (response.ok) {
+          alert('¡Gracias por tu mensaje! Te contactaremos pronto.');
+          document.getElementById('contactoForm').reset();
+        } else {
+          alert('Error al enviar: ' + result.error);
+        }
+      } catch (error) {
+        alert('Error de conexión. Por favor intenta nuevamente.');
+      }
+    });
+  </script>
+</body>
+</html>

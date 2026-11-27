@@ -1,0 +1,26 @@
+{
+  "name": "velas-emprendimiento",
+  "version": "1.0.0",
+  "description": "Página web minimalista para emprendimiento de velas artesanales y aromáticas",
+  "main": "back/server.js",
+  "scripts": {
+    "start": "node back/server.js",
+    "dev": "nodemon back/server.js"
+  },
+  "keywords": [
+    "velas",
+    "artesanales",
+    "aromáticas",
+    "e-commerce",
+    "minimalista"
+  ],
+  "author": "Rex-est",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.3"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "builds": {
+    "functions": "back/server.js",
+    "frontend": "front/index.html"
+  },
+  "routes": [
+    { "src": "/api/(.*)", "dest": "back/server.js" },
+    { "src": "/(.*)", "dest": "front/index.html" }
+  ],
+  "functionsPort": 3000,
+  "headerFrames": true
+}
